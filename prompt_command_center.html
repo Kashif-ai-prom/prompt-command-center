@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompt Engineering Command Center · Muhammad Kashif for Cyberify</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #07080F;
+  --bg2:       #0C0D18;
+  --bg3:       #111322;
+  --bg4:       #181A2E;
+  --border:    rgba(255,255,255,0.06);
+  --border2:   rgba(255,255,255,0.03);
+  --amber:     #F5A623;
+  --amber-l:   #FFD166;
+  --amber-dim: rgba(245,166,35,0.09);
+  --teal:      #00897B;
+  --teal-l:    #4DB6AC;
+  --teal-dim:  rgba(0,137,123,0.09);
+  --blue:      #1976D2;
+  --blue-l:    #64B5F6;
+  --blue-dim:  rgba(25,118,210,0.09);
+  --red:       #C62828;
+  --red-l:     #EF5350;
+  --red-dim:   rgba(198,40,40,0.09);
+  --green:     #2E7D32;
+  --green-l:   #66BB6A;
+  --green-dim: rgba(46,125,50,0.09);
+  --text:      #E4E6F0;
+  --text2:     #8589A4;
+  --text3:     #454760;
+  --ff-ui:     'Syne', sans-serif;
+  --ff-mono:   'JetBrains Mono', monospace;
+  --ff-body:   'DM Sans', sans-serif;
+  --r:         10px;
+  --r-sm:      6px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--ff-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ── GRID TEXTURE ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(245,166,35,0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,166,35,0.018) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── LAYOUT ── */
+.shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ── HEADER ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 40px;
+}
+.header-left { display: flex; flex-direction: column; gap: 6px; }
+.header-eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.header-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 20px; height: 1.5px;
+  background: var(--amber);
+}
+.header-title {
+  font-family: var(--ff-ui);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.header-title span { color: var(--amber); }
+.header-right { text-align: right; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--amber);
+  background: var(--amber-dim);
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  color: var(--amber);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.badge-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+.header-sub {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 0.05em;
+}
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-family: var(--ff-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--text3);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── INPUT PANEL ── */
+.input-panel {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 28px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.input-panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--amber) 0%, var(--teal) 100%);
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.prompt-wrap { flex: 1; }
+.prompt-wrap label {
+  font-family: var(--ff-ui);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text2);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 10px;
+}
+.prompt-input {
+  width: 100%;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 16px;
+  font-family: var(--ff-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--text);
+  resize: vertical;
+  min-height: 120px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.prompt-input:focus {
+  border-color: rgba(245,166,35,0.3);
+  box-shadow: 0 0 0 3px rgba(245,166,35,0.07);
+}
+.prompt-input::placeholder { color: var(--text3); }
+
+.analyze-btn {
+  align-self: flex-end;
+  background: var(--amber);
+  color: #07080F;
+  border: none;
+  border-radius: var(--r-sm);
+  padding: 14px 28px;
+  font-family: var(--ff-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 180px;
+  justify-content: center;
+}
+.analyze-btn:hover:not(:disabled) {
+  background: var(--amber-l);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(245,166,35,0.3);
+}
+.analyze-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+.analyze-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+.btn-spinner {
+  width: 14px; height: 14px;
+  border: 2px solid rgba(7,8,15,0.3);
+  border-top-color: #07080F;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.example-hint {
+  margin-top: 10px;
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  color: var(--text3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.example-hint span {
+  color: var(--amber);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: opacity 0.15s;
+}
+.example-hint span:hover { opacity: 0.7; }
+
+/* ── DMAIC PIPELINE ── */
+.dmaic-pipeline {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+.dmaic-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  position: relative;
+}
+.dmaic-steps::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: calc(10% + 12px);
+  right: calc(10% + 12px);
+  height: 1px;
+  background: var(--border);
+  z-index: 0;
+}
+.dmaic-track {
+  position: absolute;
+  top: 22px;
+  left: calc(10% + 12px);
+  height: 1px;
+  background: linear-gradient(90deg, var(--amber), var(--teal));
+  z-index: 1;
+  width: 0;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.dmaic-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 2;
+}
+.step-orb {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--bg3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text3);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+.step-orb.active {
+  border-color: var(--amber);
+  background: var(--amber-dim);
+  color: var(--amber);
+  box-shadow: 0 0 20px rgba(245,166,35,0.25);
+}
+.step-orb.done {
+  border-color: var(--teal);
+  background: var(--teal-dim);
+  color: var(--teal);
+  box-shadow: 0 0 12px rgba(0,137,123,0.2);
+}
+.step-orb.done::after {
+  content: '✓';
+  position: absolute;
+  font-size: 14px;
+}
+.step-orb.done .step-num { display: none; }
+.step-label {
+  font-family: var(--ff-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--text3);
+  text-transform: uppercase;
+  text-align: center;
+  transition: color 0.4s;
+}
+.dmaic-step.active .step-label { color: var(--amber); }
+.dmaic-step.done .step-label { color: var(--teal); }
+.step-desc {
+  font-family: var(--ff-body);
+  font-size: 10px;
+  color: var(--text3);
+  text-align: center;
+  max-width: 100px;
+  line-height: 1.4;
+  transition: color 0.4s;
+  min-height: 28px;
+}
+.dmaic-step.active .step-desc { color: var(--text2); }
+.dmaic-step.done .step-desc { color: var(--text2); }
+
+/* ── RESULTS AREA ── */
+.results { display: none; }
+.results.visible { display: block; animation: fadeUp 0.5s ease; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SCORES GRID ── */
+.scores-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.score-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 18px 16px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.score-card:hover {
+  border-color: rgba(255,255,255,0.1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.score-card-top-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: var(--r) var(--r) 0 0;
+}
+.score-dim {
+  font-family: var(--ff-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--text3);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.score-num {
+  font-family: var(--ff-ui);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.score-bar-bg {
+  width: 100%;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.score-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 2px;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.score-feedback {
+  font-size: 10px;
+  color: var(--text3);
+  line-height: 1.4;
+}
+
+/* ── TWIN PANELS ── */
+.twin-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.panel {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.panel-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.panel-title {
+  font-family: var(--ff-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.panel-icon {
+  width: 22px; height: 22px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+.panel-body { padding: 20px; }
+
+/* Optimized Prompt Panel */
+.optimized-prompt {
+  font-family: var(--ff-mono);
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--amber-l);
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 120px;
+}
+.cursor-blink::after {
+  content: '▋';
+  animation: blink 0.8s step-end infinite;
+  color: var(--amber);
+}
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* Documentation Panel */
+.doc-row {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.doc-item label {
+  font-family: var(--ff-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--text3);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 6px;
+}
+.doc-value {
+  font-family: var(--ff-body);
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.5;
+}
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tag {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  font-weight: 500;
+  border: 1px solid;
+}
+.var-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.var-pill {
+  padding: 3px 10px;
+  border-radius: var(--r-sm);
+  background: var(--blue-dim);
+  border: 1px solid rgba(25,118,210,0.2);
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  color: var(--blue-l);
+}
+.reuse-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.reuse-bar-bg {
+  flex: 1;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.reuse-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--teal), var(--teal-l));
+  border-radius: 2px;
+  transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+}
+.reuse-pct {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  color: var(--teal-l);
+  font-weight: 600;
+  min-width: 36px;
+  text-align: right;
+}
+
+/* ── BEFORE / AFTER ── */
+.comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.comp-card {
+  border-radius: var(--r);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.comp-header {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.comp-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+}
+.comp-title {
+  font-family: var(--ff-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.comp-body {
+  padding: 16px 20px 20px;
+  font-family: var(--ff-body);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+.comp-before .comp-header { background: var(--red-dim); border-bottom: 1px solid rgba(198,40,40,0.1); }
+.comp-before .comp-dot { background: var(--red-l); }
+.comp-before .comp-title { color: var(--red-l); }
+.comp-before { background: var(--bg2); }
+.comp-before .comp-body { color: var(--text2); }
+
+.comp-after .comp-header { background: var(--green-dim); border-bottom: 1px solid rgba(46,125,50,0.1); }
+.comp-after .comp-dot { background: var(--green-l); }
+.comp-after .comp-title { color: var(--green-l); }
+.comp-after { background: var(--bg2); }
+.comp-after .comp-body { color: var(--text); }
+
+/* ── DMAIC INSIGHTS ── */
+.dmaic-insights {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.insights-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.insights-title {
+  font-family: var(--ff-ui);
+  font-size: 13px;
+  font-weight: 700;
+}
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  divide-x: 1px solid var(--border);
+}
+.insight-cell {
+  padding: 18px 20px;
+  border-right: 1px solid var(--border);
+}
+.insight-cell:last-child { border-right: none; }
+.insight-phase {
+  font-family: var(--ff-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.insight-text {
+  font-size: 11px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+/* ── FOOTER STRIP ── */
+.footer-strip {
+  margin-top: 40px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-brand {
+  font-family: var(--ff-ui);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text3);
+}
+.footer-brand span { color: var(--amber); }
+.footer-tag {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 0.08em;
+}
+
+/* ── ERROR STATE ── */
+.error-msg {
+  background: var(--red-dim);
+  border: 1px solid rgba(198,40,40,0.2);
+  border-radius: var(--r-sm);
+  padding: 12px 16px;
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  color: var(--red-l);
+  margin-top: 12px;
+  display: none;
+}
+
+/* ── OVERALL SCORE ── */
+.overall-score-bar {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px 28px;
+  margin-bottom: 24px;
+  display: none;
+}
+.overall-score-bar.visible { display: flex; align-items: center; gap: 24px; animation: fadeUp 0.4s ease; }
+.overall-label {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--text3);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.overall-track {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.overall-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--red-l) 0%, var(--amber) 40%, var(--green-l) 70%);
+  transition: width 1.4s cubic-bezier(0.4,0,0.2,1);
+}
+.overall-num {
+  font-family: var(--ff-ui);
+  font-size: 22px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.overall-verdict {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+/* Responsive tweaks */
+@media (max-width: 900px) {
+  .scores-grid, .dmaic-steps { grid-template-columns: repeat(3, 1fr); }
+  .twin-panels, .comparison { grid-template-columns: 1fr; }
+  .insights-grid { grid-template-columns: 1fr 1fr; }
+  .dmaic-steps::before, .dmaic-track { display: none; }
+}
+@media (max-width: 600px) {
+  .scores-grid { grid-template-columns: 1fr 1fr; }
+  .input-row { grid-template-columns: 1fr; }
+  .header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .insights-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="header-eyebrow">Prompt Engineering Command Center</div>
+      <div class="header-title">Diagnose. Rebuild. <span>Optimize.</span></div>
+    </div>
+    <div class="header-right">
+      <div class="badge"><span class="badge-dot"></span> Built for Cyberify · Live Demo</div>
+      <div class="header-sub">Muhammad Kashif · AI Prompt Engineer · DMAIC Framework v1.0</div>
+    </div>
+  </header>
+
+  <!-- INPUT PANEL -->
+  <div class="section-label">01 · Raw Prompt Input</div>
+  <div class="input-panel">
+    <div class="input-row">
+      <div class="prompt-wrap">
+        <label>Paste your raw / unoptimized prompt below</label>
+        <textarea class="prompt-input" id="rawPrompt" placeholder="Drop any vague, messy, or underperforming AI prompt here..."
+        >The login is broken again. Users can't get in. Fix it asap and also tell me what went wrong.</textarea>
+        <div class="example-hint">
+          Try an example:
+          <span onclick="setExample('bug')">Bug Report</span> ·
+          <span onclick="setExample('feature')">Feature Request</span> ·
+          <span onclick="setExample('code')">Code Review</span>
+        </div>
+      </div>
+      <div>
+        <button class="analyze-btn" id="analyzeBtn" onclick="runAnalysis()">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span id="btnText">Run DMAIC Analysis</span>
+          <div class="btn-spinner" id="btnSpinner"></div>
+        </button>
+      </div>
+    </div>
+    <div class="error-msg" id="errorMsg"></div>
+  </div>
+
+  <!-- DMAIC PIPELINE -->
+  <div class="section-label">02 · DMAIC Pipeline</div>
+  <div class="dmaic-pipeline">
+    <div class="dmaic-steps" id="dmaicSteps">
+      <div class="dmaic-track" id="dmaicTrack"></div>
+      <div class="dmaic-step" id="step-define">
+        <div class="step-orb"><span class="step-num">D</span></div>
+        <div class="step-label">Define</div>
+        <div class="step-desc">Clarify the goal and context</div>
+      </div>
+      <div class="dmaic-step" id="step-measure">
+        <div class="step-orb"><span class="step-num">M</span></div>
+        <div class="step-label">Measure</div>
+        <div class="step-desc">Score baseline performance</div>
+      </div>
+      <div class="dmaic-step" id="step-analyze">
+        <div class="step-orb"><span class="step-num">A</span></div>
+        <div class="step-label">Analyze</div>
+        <div class="step-desc">Identify root cause gaps</div>
+      </div>
+      <div class="dmaic-step" id="step-improve">
+        <div class="step-orb"><span class="step-num">I</span></div>
+        <div class="step-label">Improve</div>
+        <div class="step-desc">Rebuild to expert level</div>
+      </div>
+      <div class="dmaic-step" id="step-control">
+        <div class="step-orb"><span class="step-num">C</span></div>
+        <div class="step-label">Control</div>
+        <div class="step-desc">Document and standardize</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERALL SCORE BAR -->
+  <div class="overall-score-bar" id="overallBar">
+    <div class="overall-label">Overall Prompt Quality</div>
+    <div class="overall-track"><div class="overall-fill" id="overallFill"></div></div>
+    <div class="overall-num" id="overallNum">—</div>
+    <div class="overall-verdict" id="overallVerdict">—</div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results" id="resultsSection">
+
+    <!-- SCORES GRID -->
+    <div class="section-label">03 · Quality Diagnosis</div>
+    <div class="scores-grid" id="scoresGrid">
+      <!-- filled by JS -->
+    </div>
+
+    <!-- TWIN PANELS -->
+    <div class="section-label">04 · Optimized Output</div>
+    <div class="twin-panels">
+      <!-- OPTIMIZED PROMPT -->
+      <div class="panel">
+        <div class="panel-header" style="border-bottom:1px solid var(--border);">
+          <div class="panel-title">
+            <div class="panel-icon" style="background:var(--amber-dim);">✦</div>
+            Rebuilt Prompt
+          </div>
+          <div style="font-family:var(--ff-mono);font-size:9px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;">DMAIC Optimized</div>
+        </div>
+        <div class="panel-body">
+          <div class="optimized-prompt cursor-blink" id="optimizedPrompt"></div>
+        </div>
+      </div>
+
+      <!-- DOCUMENTATION -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-icon" style="background:var(--teal-dim);">⌗</div>
+            Prompt Documentation
+          </div>
+          <div style="font-family:var(--ff-mono);font-size:9px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;">Auto-Generated</div>
+        </div>
+        <div class="panel-body">
+          <div class="doc-row" id="docPanel"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DMAIC INSIGHTS -->
+    <div class="section-label">05 · DMAIC Gap Analysis</div>
+    <div class="dmaic-insights">
+      <div class="insights-header">
+        <div class="panel-icon" style="background:var(--blue-dim);font-size:11px;">⟳</div>
+        <div class="insights-title">What Each Phase Found</div>
+      </div>
+      <div class="insights-grid" id="insightsGrid">
+        <!-- filled by JS -->
+      </div>
+    </div>
+
+    <!-- BEFORE / AFTER -->
+    <div class="section-label">06 · Before vs After — AI Output Comparison</div>
+    <div class="comparison">
+      <div class="comp-card comp-before">
+        <div class="comp-header">
+          <div class="comp-dot"></div>
+          <div class="comp-title">Before — Raw Prompt Response</div>
+        </div>
+        <div class="comp-body" id="beforeOutput"></div>
+      </div>
+      <div class="comp-card comp-after">
+        <div class="comp-header">
+          <div class="comp-dot"></div>
+          <div class="comp-title">After — Optimized Prompt Response</div>
+        </div>
+        <div class="comp-body" id="afterOutput"></div>
+      </div>
+    </div>
+
+  </div><!-- /results -->
+
+  <!-- FOOTER -->
+  <div class="footer-strip">
+    <div class="footer-brand">Prompt Engineering <span>Command Center</span></div>
+    <div class="footer-tag">Muhammad Kashif · AI Systems Architect · Cyberify Application 2025</div>
+  </div>
+
+</div><!-- /shell -->
+
+<script>
+// ── EXAMPLES ─────────────────────────────────────────────────
+const EXAMPLES = {
+  bug: "The login is broken again. Users can't get in. Fix it asap and also tell me what went wrong.",
+  feature: "We need dark mode. Add it to the app. Make it look good. Users keep asking for it.",
+  code: "Review my code and tell me if it's okay. Here it is. Also check for bugs I guess."
+};
+
+function setExample(key) {
+  document.getElementById('rawPrompt').value = EXAMPLES[key];
+}
+
+// ── DMAIC ANIMATION ──────────────────────────────────────────
+const STEPS = ['define','measure','analyze','improve','control'];
+let currentStep = -1;
+
+function resetDMAIC() {
+  currentStep = -1;
+  document.getElementById('dmaicTrack').style.width = '0';
+  STEPS.forEach(s => {
+    const el = document.getElementById(`step-${s}`);
+    el.classList.remove('active','done');
+  });
+}
+
+function advanceStep() {
+  return new Promise(resolve => {
+    if (currentStep >= 0) {
+      const prev = document.getElementById(`step-${STEPS[currentStep]}`);
+      prev.classList.remove('active');
+      prev.classList.add('done');
+    }
+    currentStep++;
+    if (currentStep < STEPS.length) {
+      const cur = document.getElementById(`step-${STEPS[currentStep]}`);
+      cur.classList.add('active');
+      // Track fill: 0→25%→50%→75%→100% across 5 steps
+      const pct = currentStep * 25;
+      document.getElementById('dmaicTrack').style.width = pct + '%';
+    }
+    setTimeout(resolve, 700);
+  });
+}
+
+async function animateDMAIC(totalDuration) {
+  resetDMAIC();
+  const interval = totalDuration / STEPS.length;
+  for (let i = 0; i < STEPS.length; i++) {
+    await advanceStep();
+    await delay(interval - 700);
+  }
+  // Final state: all done
+  STEPS.forEach(s => {
+    const el = document.getElementById(`step-${s}`);
+    el.classList.remove('active');
+    el.classList.add('done');
+  });
+  document.getElementById('dmaicTrack').style.width = '100%';
+}
+
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// ── SCORE COLORS ─────────────────────────────────────────────
+function scoreColor(n) {
+  if (n >= 70) return { c: 'var(--green-l)', dim: 'var(--green-dim)', border: 'rgba(102,187,106,0.25)' };
+  if (n >= 40) return { c: 'var(--amber)', dim: 'var(--amber-dim)', border: 'rgba(245,166,35,0.25)' };
+  return { c: 'var(--red-l)', dim: 'var(--red-dim)', border: 'rgba(239,83,80,0.25)' };
+}
+
+const DIMS = [
+  { key: 'clarity',     label: 'Clarity',     desc: 'How clear is the ask?' },
+  { key: 'context',     label: 'Context',      desc: 'Information richness' },
+  { key: 'specificity', label: 'Specificity',  desc: 'Output definition' },
+  { key: 'precision',   label: 'Precision',    desc: 'Technical accuracy' },
+  { key: 'consistency', label: 'Consistency',  desc: 'Reproducibility' },
+];
+
+function renderScores(scores, feedback) {
+  const grid = document.getElementById('scoresGrid');
+  grid.innerHTML = '';
+  DIMS.forEach(dim => {
+    const val = scores[dim.key] || 0;
+    const { c, dim: dimC, border } = scoreColor(val);
+    const card = document.createElement('div');
+    card.className = 'score-card';
+    card.style.borderColor = border;
+    card.innerHTML = `
+      <div class="score-card-top-bar" style="background:${c}"></div>
+      <div class="score-dim">${dim.label}</div>
+      <div class="score-num" style="color:${c}" data-target="${val}">0</div>
+      <div class="score-bar-bg">
+        <div class="score-bar-fill" style="background:${c}" data-width="${val}"></div>
+      </div>
+      <div class="score-feedback">${feedback[dim.key] || ''}</div>
+    `;
+    grid.appendChild(card);
+  });
+
+  // Animate counters + bars
+  setTimeout(() => {
+    grid.querySelectorAll('.score-num').forEach(el => {
+      animateCounter(el, parseInt(el.dataset.target));
+    });
+    grid.querySelectorAll('.score-bar-fill').forEach(el => {
+      el.style.width = el.dataset.width + '%';
+    });
+  }, 100);
+}
+
+function animateCounter(el, target) {
+  let current = 0;
+  const step = target / 40;
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = Math.round(current);
+    if (current >= target) clearInterval(timer);
+  }, 30);
+}
+
+function renderOverall(scores) {
+  const avg = Math.round(Object.values(scores).reduce((a,b)=>a+b,0) / Object.values(scores).length);
+  const bar = document.getElementById('overallBar');
+  const fill = document.getElementById('overallFill');
+  const num = document.getElementById('overallNum');
+  const verdict = document.getElementById('overallVerdict');
+
+  bar.classList.add('visible');
+  num.style.color = scoreColor(avg).c;
+  verdict.style.color = scoreColor(avg).c;
+  verdict.style.borderColor = scoreColor(avg).border;
+  verdict.style.background = scoreColor(avg).dim;
+
+  let label, lc;
+  if (avg >= 70) { label = 'PRODUCTION READY'; lc = 'var(--green-l)'; }
+  else if (avg >= 40) { label = 'NEEDS OPTIMIZATION'; lc = 'var(--amber)'; }
+  else { label = 'CRITICAL GAPS'; lc = 'var(--red-l)'; }
+
+  verdict.textContent = label;
+  setTimeout(() => {
+    fill.style.width = avg + '%';
+    animateCounter(num, avg);
+  }, 200);
+}
+
+// ── TYPEWRITER ───────────────────────────────────────────────
+function typewriter(el, text, speed = 14) {
+  return new Promise(resolve => {
+    el.textContent = '';
+    let i = 0;
+    const timer = setInterval(() => {
+      el.textContent += text[i];
+      i++;
+      if (i >= text.length) {
+        clearInterval(timer);
+        el.classList.remove('cursor-blink');
+        resolve();
+      }
+    }, speed);
+  });
+}
+
+// ── DOCUMENTATION RENDER ─────────────────────────────────────
+const TAG_COLORS = [
+  { c: 'var(--amber)', bg: 'var(--amber-dim)', border: 'rgba(245,166,35,0.2)' },
+  { c: 'var(--teal-l)', bg: 'var(--teal-dim)', border: 'rgba(0,137,123,0.2)' },
+  { c: 'var(--blue-l)', bg: 'var(--blue-dim)', border: 'rgba(25,118,210,0.2)' },
+  { c: 'var(--green-l)', bg: 'var(--green-dim)', border: 'rgba(46,125,50,0.2)' },
+];
+
+function renderDoc(doc) {
+  const panel = document.getElementById('docPanel');
+  panel.innerHTML = `
+    <div class="doc-item">
+      <label>Use Case</label>
+      <div class="doc-value" style="color:var(--amber)">${doc.use_case || '—'}</div>
+    </div>
+    <div class="doc-item">
+      <label>Tags</label>
+      <div class="tag-cloud">
+        ${(doc.tags||[]).map((t,i)=>{
+          const c = TAG_COLORS[i % TAG_COLORS.length];
+          return `<span class="tag" style="color:${c.c};background:${c.bg};border-color:${c.border}">${t}</span>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="doc-item">
+      <label>Variables / Slots</label>
+      <div class="var-pills">
+        ${(doc.variables||[]).map(v=>`<span class="var-pill">{{${v}}}</span>`).join('')}
+      </div>
+    </div>
+    <div class="doc-item">
+      <label>Quality Gate</label>
+      <div class="doc-value" style="font-size:11px;color:var(--text2)">${doc.quality_gate||'—'}</div>
+    </div>
+    <div class="doc-item">
+      <label>Reusability Score</label>
+      <div class="reuse-bar-wrap">
+        <div class="reuse-bar-bg"><div class="reuse-bar-fill" id="reuseFill" data-width="${doc.reuse_score||0}"></div></div>
+        <div class="reuse-pct" id="reusePct">0%</div>
+      </div>
+    </div>
+  `;
+  setTimeout(() => {
+    const f = document.getElementById('reuseFill');
+    if (f) {
+      f.style.width = f.dataset.width + '%';
+      const p = document.getElementById('reusePct');
+      if (p) animateCounter(p, parseInt(f.dataset.width), '%');
+    }
+  }, 200);
+}
+
+function animateCounter(el, target, suffix = '') {
+  let current = 0;
+  const step = Math.max(target / 40, 1);
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = Math.round(current) + suffix;
+    if (current >= target) clearInterval(timer);
+  }, 30);
+}
+
+// ── DMAIC INSIGHTS ───────────────────────────────────────────
+const PHASE_META = {
+  define:   { color: 'var(--amber)',  label: 'Define' },
+  measure:  { color: 'var(--blue-l)', label: 'Measure' },
+  analyze:  { color: 'var(--red-l)',  label: 'Analyze' },
+  improve:  { color: 'var(--teal-l)', label: 'Improve' },
+  control:  { color: 'var(--green-l)',label: 'Control' },
+};
+
+function renderInsights(dmaic) {
+  const grid = document.getElementById('insightsGrid');
+  grid.innerHTML = Object.entries(dmaic).map(([phase, text]) => {
+    const meta = PHASE_META[phase] || { color: 'var(--text2)', label: phase };
+    return `
+      <div class="insight-cell">
+        <div class="insight-phase" style="color:${meta.color}">${meta.label}</div>
+        <div class="insight-text">${text}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ── MAIN ANALYSIS ─────────────────────────────────────────────
+async function runAnalysis() {
+  const rawPrompt = document.getElementById('rawPrompt').value.trim();
+  if (!rawPrompt) return;
+
+  const btn = document.getElementById('analyzeBtn');
+  const btnText = document.getElementById('btnText');
+  const spinner = document.getElementById('btnSpinner');
+  const errorMsg = document.getElementById('errorMsg');
+  const resultsSection = document.getElementById('resultsSection');
+
+  // UI: loading state
+  btn.disabled = true;
+  btnText.textContent = 'Analyzing...';
+  spinner.style.display = 'block';
+  errorMsg.style.display = 'none';
+  resultsSection.classList.remove('visible');
+  document.getElementById('overallBar').classList.remove('visible');
+
+  // Start DMAIC animation (runs ~4.5s total)
+  const dmaicAnim = animateDMAIC(4200);
+
+  try {
+    const systemPrompt = `You are a world-class Prompt Engineering Analyst who applies DMAIC methodology. 
+Analyze the raw prompt provided and return ONLY valid JSON with no markdown, no code fences, no preamble.
+
+The JSON must have this exact structure:
+{
+  "scores": {
+    "clarity": <integer 0-100>,
+    "context": <integer 0-100>,
+    "specificity": <integer 0-100>,
+    "precision": <integer 0-100>,
+    "consistency": <integer 0-100>
+  },
+  "score_feedback": {
+    "clarity": "<one short sentence identifying the core clarity issue>",
+    "context": "<one short sentence identifying the context gap>",
+    "specificity": "<one short sentence identifying the specificity issue>",
+    "precision": "<one short sentence identifying the precision gap>",
+    "consistency": "<one short sentence identifying what makes it inconsistent>"
+  },
+  "dmaic": {
+    "define": "<what is missing or unclear in goal definition - 1-2 sentences>",
+    "measure": "<what success criteria or metrics are absent - 1-2 sentences>",
+    "analyze": "<key root cause gaps identified - 1-2 sentences>",
+    "improve": "<the core optimization strategy applied - 1-2 sentences>",
+    "control": "<how this prompt is now standardized and reproducible - 1-2 sentences>"
+  },
+  "optimized_prompt": "<the fully rebuilt expert-level prompt incorporating all DMAIC insights - make it detailed, structured, and highly specific>",
+  "original_output_simulation": "<what a typical AI would return for the raw prompt: generic, vague, not useful - 2-3 sentences max>",
+  "optimized_output_simulation": "<what AI returns for the optimized prompt: specific, structured, actionable, expert-level - 4-5 sentences>",
+  "documentation": {
+    "use_case": "<concise use case label e.g. 'Software Bug Triage — Authentication Layer'>",
+    "tags": ["<tag1>", "<tag2>", "<tag3>", "<tag4>"],
+    "variables": ["<slot1>", "<slot2>", "<slot3>"],
+    "quality_gate": "<pass/fail criteria in one sentence>",
+    "reuse_score": <integer 0-100>
+  }
+}`;
+
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1500,
+        system: systemPrompt,
+        messages: [{ role: "user", content: `Analyze this raw prompt:\n\n"${rawPrompt}"` }]
+      })
+    });
+
+    const data = await response.json();
+    const rawText = data.content?.map(b => b.text || '').join('') || '';
+
+    // Parse JSON — strip any accidental fences
+    let cleaned = rawText.replace(/```json|```/g, '').trim();
+    // Find the outermost JSON object
+    const start = cleaned.indexOf('{');
+    const end = cleaned.lastIndexOf('}');
+    if (start !== -1 && end !== -1) cleaned = cleaned.slice(start, end + 1);
+
+    let result;
+    try {
+      result = JSON.parse(cleaned);
+    } catch(e) {
+      throw new Error('Could not parse AI response. Please try again.');
+    }
+
+    // Wait for DMAIC animation to finish
+    await dmaicAnim;
+
+    // Render everything
+    renderOverall(result.scores);
+    renderScores(result.scores, result.score_feedback);
+    renderInsights(result.dmaic);
+
+    // Show results section
+    resultsSection.classList.add('visible');
+
+    // Typewriter for optimized prompt
+    const optEl = document.getElementById('optimizedPrompt');
+    optEl.classList.add('cursor-blink');
+    await typewriter(optEl, result.optimized_prompt, 10);
+
+    // Documentation
+    renderDoc(result.documentation);
+
+    // Before/after
+    document.getElementById('beforeOutput').textContent = result.original_output_simulation;
+    document.getElementById('afterOutput').textContent = result.optimized_output_simulation;
+
+    // Scroll to results
+    setTimeout(() => {
+      document.getElementById('overallBar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 300);
+
+  } catch(err) {
+    await dmaicAnim;
+    errorMsg.textContent = '⚠ ' + (err.message || 'Analysis failed. Check your connection and try again.');
+    errorMsg.style.display = 'block';
+  }
+
+  // Reset button
+  btn.disabled = false;
+  btnText.textContent = 'Run DMAIC Analysis';
+  spinner.style.display = 'none';
+}
+
+// Enter key support in textarea (Ctrl/Cmd + Enter)
+document.getElementById('rawPrompt').addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') runAnalysis();
+});
+</script>
+</body>
+</html>
